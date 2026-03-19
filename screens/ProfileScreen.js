@@ -8,17 +8,18 @@ Switch,
 ImageBackground
 } from "react-native"
 
-import { useState } from "react"
+import { useState, useContext } from "react"
+import { AuthContext } from "../context/AuthContext"
 
 export default function ProfileScreen({navigation}){
 
 const [dark,setDark]=useState(false)
+const { logout } = useContext(AuthContext)
 
 return(
 
 <View style={styles.container}>
 
-{/* HEADER BACKGROUND */}
 <ImageBackground
 source={require("../images/background_top.png")}
 style={styles.headerBg}
@@ -40,7 +41,6 @@ resizeMode="stretch"
 </ImageBackground>
 
 
-{/* AVATAR */}
 <View style={styles.avatarWrapper}>
 
 <View style={styles.avatarCircle}>
@@ -62,7 +62,6 @@ style={styles.editIcon}
 </View>
 
 
-{/* USER INFO */}
 <Text style={styles.name}>Rakibul Hasan</Text>
 
 <Text style={styles.email}>
@@ -70,7 +69,6 @@ rakibhbrande@gmail.com
 </Text>
 
 
-{/* MENU */}
 <View style={styles.menu}>
 
 <MenuItem
@@ -83,7 +81,6 @@ icon={require("../images/i_p_mycard.png")}
 label="My Card"
 />
 
-
 <View style={styles.menuItem}>
 
 <Image
@@ -92,7 +89,7 @@ style={styles.icon}
 />
 
 <Text style={styles.menuText}>
-Dark Mood
+Dark Mode
 </Text>
 
 <View style={{flex:1}}/>
@@ -103,7 +100,6 @@ onValueChange={()=>setDark(!dark)}
 />
 
 </View>
-
 
 <MenuItem
 icon={require("../images/i_truckyouroder.png")}
@@ -123,8 +119,8 @@ label="Help Center"
 </View>
 
 
-{/* LOGOUT */}
-<TouchableOpacity style={styles.logoutBtn}>
+{/* 🔥 LOGOUT */}
+<TouchableOpacity style={styles.logoutBtn} onPress={logout}>
 
 <Text style={styles.logoutText}>
 Log Out
@@ -135,41 +131,22 @@ Log Out
 </View>
 
 )
-
 }
-
-
 
 function MenuItem({icon,label}){
-
 return(
-
 <TouchableOpacity style={styles.menuItem}>
-
 <Image source={icon} style={styles.icon}/>
-
-<Text style={styles.menuText}>
-{label}
-</Text>
-
+<Text style={styles.menuText}>{label}</Text>
 <View style={{flex:1}}/>
-
 <Text style={styles.arrow}>›</Text>
-
 </TouchableOpacity>
-
 )
-
 }
-
-
 
 const styles=StyleSheet.create({
 
-container:{
-flex:1,
-backgroundColor:"#f5f5f5"
-},
+container:{ flex:1, backgroundColor:"#f5f5f5" },
 
 headerBg:{
 height:140,
@@ -186,20 +163,11 @@ justifyContent:"space-between",
 paddingHorizontal:20
 },
 
-back:{
-fontSize:22
-},
+back:{ fontSize:22 },
 
-title:{
-fontSize:18,
-fontWeight:"600"
-},
+title:{ fontSize:18, fontWeight:"600" },
 
-
-avatarWrapper:{
-alignItems:"center",
-marginTop:-50
-},
+avatarWrapper:{ alignItems:"center", marginTop:-50 },
 
 avatarCircle:{
 width:130,
@@ -211,11 +179,7 @@ justifyContent:"center",
 elevation:4
 },
 
-avatar:{
-width:110,
-height:110,
-borderRadius:55
-},
+avatar:{ width:110, height:110, borderRadius:55 },
 
 editBtn:{
 position:"absolute",
@@ -229,11 +193,7 @@ alignItems:"center",
 justifyContent:"center"
 },
 
-editIcon:{
-width:16,
-height:16,
-tintColor:"#fff"
-},
+editIcon:{ width:16, height:16, tintColor:"#fff" },
 
 name:{
 fontSize:20,
@@ -248,10 +208,7 @@ color:"#777",
 marginBottom:20
 },
 
-
-menu:{
-paddingHorizontal:20
-},
+menu:{ paddingHorizontal:20 },
 
 menuItem:{
 flexDirection:"row",
@@ -266,15 +223,9 @@ marginRight:15,
 resizeMode:"contain"
 },
 
-menuText:{
-fontSize:15
-},
+menuText:{ fontSize:15 },
 
-arrow:{
-fontSize:20,
-color:"#777"
-},
-
+arrow:{ fontSize:20, color:"#777" },
 
 logoutBtn:{
 marginHorizontal:20,

@@ -6,10 +6,12 @@ Image,
 TouchableOpacity,
 ScrollView,
 ImageBackground,
-Dimensions
+Dimensions,
+TextInput
 } from "react-native"
 
 import { useRef, useState } from "react"
+import { foods } from "../data/data"
 
 const { width } = Dimensions.get("window")
 
@@ -17,6 +19,7 @@ export default function HomeScreen({ navigation }) {
 
 const [activeCategory, setActiveCategory] = useState("pizza")
 const [page, setPage] = useState(0)
+const [search, setSearch] = useState("")
 
 const bannerRef = useRef(null)
 
@@ -32,6 +35,19 @@ e.nativeEvent.contentOffset.x / (width - 40)
 )
 setPage(index)
 }
+
+// 🔥 SEARCH CHUẨN (FIX LỖI)
+const filteredFoods = foods.filter(item => {
+const matchName = item.name.toLowerCase().includes(search.toLowerCase())
+
+// 👉 Nếu đang search → chỉ lọc theo tên
+if (search.length > 0) {
+return matchName
+}
+
+// 👉 Nếu không search → lọc theo category
+return item.category === activeCategory
+})
 
 return (
 
@@ -97,9 +113,13 @@ source={require("../images/i_search.png")}
 style={styles.searchIcon}
 />
 
-<Text style={styles.searchText}>
-Search your food
-</Text>
+<TextInput
+placeholder="Search your food"
+placeholderTextColor="#fff"
+value={search}
+onChangeText={(text) => setSearch(text)}
+style={styles.searchInput}
+/>
 
 <Image
 source={require("../images/i_setting.png")}
@@ -216,30 +236,27 @@ View All
 </View>
 
 
+{/* 🔥 FOOD LIST */}
 <View style={styles.foodRow}>
 
-<View style={styles.foodCard}>
+{filteredFoods.length > 0 ? (
+filteredFoods.map(item => (
+
+<View key={item.id} style={styles.foodCard}>
 <Image
-source={require("../images/item_1.png")}
+source={item.image}
 style={styles.foodImage}
 />
 
 <Text style={styles.foodName}>
-BURGER
+{item.name}
 </Text>
 </View>
 
-
-<View style={styles.foodCard}>
-<Image
-source={require("../images/items_2.png")}
-style={styles.foodImage}
-/>
-
-<Text style={styles.foodName}>
-PIZZA
-</Text>
-</View>
+))
+) : (
+<Text style={{marginTop:10}}>No food found</Text>
+)}
 
 </View>
 
@@ -249,14 +266,12 @@ PIZZA
 )
 }
 
-
 const styles = StyleSheet.create({
 
 container:{
 flex:1,
 backgroundColor:"#f5f5f5"
 },
-
 
 topBackground:{
 paddingTop:50,
@@ -266,7 +281,6 @@ borderBottomRightRadius:40,
 overflow:"hidden"
 },
 
-
 header:{
 flexDirection:"row",
 alignItems:"center",
@@ -274,51 +288,19 @@ justifyContent:"space-between",
 paddingHorizontal:20
 },
 
+headerLeft:{ width:60 },
 
-headerLeft:{
-width:60
-},
+headerCenter:{ flex:1, alignItems:"center" },
 
+avatar:{ width:44, height:44, borderRadius:22 },
 
-headerCenter:{
-flex:1,
-alignItems:"center"
-},
+locationText:{ fontSize:12, color:"#777" },
 
+locationRow:{ flexDirection:"row", alignItems:"center" },
 
-avatar:{
-width:44,
-height:44,
-borderRadius:22
-},
+locationIcon:{ width:16, height:16, marginRight:4 },
 
-
-locationText:{
-fontSize:12,
-color:"#777",
-textAlign:"center"
-},
-
-
-locationRow:{
-flexDirection:"row",
-alignItems:"center",
-justifyContent:"center"
-},
-
-
-locationIcon:{
-width:16,
-height:16,
-marginRight:4
-},
-
-
-city:{
-fontSize:15,
-fontWeight:"600"
-},
-
+city:{ fontSize:15, fontWeight:"600" },
 
 notification:{
 width:42,
@@ -329,18 +311,9 @@ justifyContent:"center",
 alignItems:"center"
 },
 
+notificationIcon:{ width:20, height:20 },
 
-notificationIcon:{
-width:20,
-height:20
-},
-
-
-searchWrapper:{
-marginTop:-30,
-paddingHorizontal:20
-},
-
+searchWrapper:{ marginTop:-30, paddingHorizontal:20 },
 
 searchBar:{
 backgroundColor:"#5A54F9",
@@ -351,27 +324,15 @@ paddingHorizontal:16,
 height:52
 },
 
+searchIcon:{ width:18, height:18, tintColor:"#fff" },
 
-searchIcon:{
-width:18,
-height:18,
-tintColor:"#fff"
-},
-
-
-searchText:{
+searchInput:{
 flex:1,
 marginLeft:10,
 color:"#fff"
 },
 
-
-filterIcon:{
-width:20,
-height:20,
-tintColor:"#fff"
-},
-
+filterIcon:{ width:20, height:20, tintColor:"#fff" },
 
 categoryRow:{
 flexDirection:"row",
@@ -379,7 +340,6 @@ justifyContent:"space-between",
 paddingHorizontal:20,
 marginTop:25
 },
-
 
 categoryBox:{
 width:72,
@@ -390,48 +350,23 @@ alignItems:"center",
 justifyContent:"center"
 },
 
+categoryActive:{ backgroundColor:"#2ecc71" },
 
-categoryActive:{
-backgroundColor:"#2ecc71"
-},
+categoryIcon:{ width:28, height:28, marginBottom:6 },
 
+categoryText:{ fontSize:11 },
 
-categoryIcon:{
-width:28,
-height:28,
-marginBottom:6
-},
+categoryTextActive:{ color:"#fff" },
 
+bannerCard:{ width:width-40, marginHorizontal:20 },
 
-categoryText:{
-fontSize:11
-},
-
-
-categoryTextActive:{
-color:"#fff"
-},
-
-
-bannerCard:{
-width:width-40,
-marginHorizontal:20
-},
-
-
-bannerImage:{
-width:"100%",
-height:120,
-borderRadius:16
-},
-
+bannerImage:{ width:"100%", height:120, borderRadius:16 },
 
 indicator:{
 flexDirection:"row",
 justifyContent:"center",
 marginTop:10
 },
-
 
 dot:{
 width:6,
@@ -441,11 +376,7 @@ borderRadius:3,
 marginHorizontal:4
 },
 
-
-dotActive:{
-backgroundColor:"#333"
-},
-
+dotActive:{ backgroundColor:"#333" },
 
 popularHeader:{
 flexDirection:"row",
@@ -454,41 +385,22 @@ paddingHorizontal:20,
 marginTop:20
 },
 
+popularTitle:{ fontSize:16, fontWeight:"600" },
 
-popularTitle:{
-fontSize:16,
-fontWeight:"600"
-},
-
-
-viewAll:{
-color:"#777"
-},
-
+viewAll:{ color:"#777" },
 
 foodRow:{
 flexDirection:"row",
 justifyContent:"space-between",
+flexWrap:"wrap",
 paddingHorizontal:20,
 marginTop:15
 },
 
+foodCard:{ width:"48%", marginBottom:15 },
 
-foodCard:{
-width:"48%"
-},
+foodImage:{ width:"100%", height:110, borderRadius:14 },
 
-
-foodImage:{
-width:"100%",
-height:110,
-borderRadius:14
-},
-
-
-foodName:{
-marginTop:6,
-fontWeight:"600"
-}
+foodName:{ marginTop:6, fontWeight:"600" }
 
 })

@@ -1,10 +1,13 @@
-import { NavigationContainer } from '@react-navigation/native'
-import RootNavigation from './navigation/RootNavigation'
+import { NavigationContainer } from "@react-navigation/native"
+import { AuthProvider } from "./context/AuthContext"
+import RootNavigation from "./navigation/RootNavigation"
 
 export default function App() {
   return (
-    <NavigationContainer>
-      <RootNavigation/>
-    </NavigationContainer>
+    <AuthProvider>
+      <NavigationContainer>
+        <RootNavigation />
+      </NavigationContainer>
+    </AuthProvider>
   )
 }

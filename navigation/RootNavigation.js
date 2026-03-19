@@ -1,27 +1,27 @@
-import { createNativeStackNavigator } from '@react-navigation/native-stack'
-import BottomTabs from './BottomTabs'
-import CartScreen from '../screens/CartScreen'
+import { createNativeStackNavigator } from "@react-navigation/native-stack"
+import { useContext } from "react"
+import { AuthContext } from "../context/AuthContext"
+
+import LoginScreen from "../screens/LoginScreen"
+import RegisterScreen from "../screens/RegisterScreen"
+import BottomTabs from "./BottomTabs"
 
 const Stack = createNativeStackNavigator()
 
-export default function RootNavigation(){
+export default function RootNavigation() {
 
-  return(
+  const { user } = useContext(AuthContext)
 
-    <Stack.Navigator screenOptions={{headerShown:false}}>
-
-      <Stack.Screen
-        name="Main"
-        component={BottomTabs}
-      />
-
-      <Stack.Screen
-        name="Cart"
-        component={CartScreen}
-      />
-
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      {user ? (
+        <Stack.Screen name="Main" component={BottomTabs} />
+      ) : (
+        <>
+          <Stack.Screen name="Login" component={LoginScreen} />
+          <Stack.Screen name="Register" component={RegisterScreen} />
+        </>
+      )}
     </Stack.Navigator>
-
   )
-
 }
